@@ -4,3 +4,12 @@
 # Abaikan file GeoJSON mentah dari QGIS yang ukurannya sangat besar
 # (Datanya sudah aman berada di dalam file ZIP database)
 Hasil/*.geojson
+
+# Abaikan folder node_modules
+node_modules/
+
+# Abaikan file environment dan log
+.env
+*.log
+.DS_Store
+Thumbs.db

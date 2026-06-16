@@ -239,6 +239,10 @@ input[type=range]::-moz-range-thumb {
 .leaflet-control-zoom a:last-child { border-bottom: none !important; }
 .leaflet-control-zoom a:hover { background-color: var(--list-hover) !important; }
 
+.leaflet-top {
+    margin-top: 75px !important; /* Mencegah tertutup oleh main-header */
+}
+
 .leaflet-control-layers {
     border: none !important; box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
     border-radius: 8px !important; background: var(--panel-bg) !important;

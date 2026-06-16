@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web GIS - Data Kebakaran Lampung</title>
-    
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    
+
     <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
-    
+
     <!-- Turf.js for Spatial Analysis -->
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
+
 <body>
     <!-- Navbar / Header (Optional, for professional look) -->
     <header class="main-header">
@@ -29,11 +31,25 @@
         <nav class="nav-links">
             <a href="#peta">Peta Spasial</a>
             <a href="#data-statistik">Statistik & Data</a>
-            
+
             <!-- Theme Toggle -->
             <button id="themeToggle" class="theme-toggle-btn" title="Ganti Tema">
-                <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
             </button>
 
             <a href="login.php" class="btn-login"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
@@ -44,85 +60,152 @@
         <!-- Coordinate Display -->
         <div id="coordDisplay" class="coord-display">Lat: -, Lng: -</div>
 
-    <!-- UI Overlay -->
-    <div class="panel-info">
-        <h1>Persebaran Titik Api (Hotspot)</h1>
-        <p class="panel-subtitle">Provinsi Lampung</p>
-        
-        <!-- Search -->
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Cari lokasi..." class="search-input">
-            <button id="btnSearch" class="btn-search" title="Cari">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </button>
-        </div>
+        <!-- UI Overlay -->
+        <div class="panel-info">
+            <h1>Persebaran Titik Api (Hotspot)</h1>
+            <p class="panel-subtitle">Provinsi Lampung</p>
 
-        <div class="slider-container">
-            <div class="slider-header">
-                <label for="yearSlider">Tahun: <span id="yearDisplay" class="highlight">Semua Tahun</span></label>
-                <button id="btnPlay" class="btn-play" title="Mainkan Animasi Waktu">
-                    <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari lokasi..." class="search-input">
+                <button id="btnSearch" class="btn-search" title="Cari">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
                 </button>
             </div>
-            
-            <input type="range" id="yearSlider" min="2017" max="2026" value="0" step="1">
-            <div class="slider-labels">
-                <span>2017</span>
-                <span>2026</span>
+
+            <div class="slider-container">
+                <div class="slider-header">
+                    <label for="yearSlider">Tahun: <span id="yearDisplay" class="highlight">Semua Tahun</span></label>
+                    <button id="btnPlay" class="btn-play" title="Mainkan Animasi Waktu">
+                        <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
+                            style="display:none;">
+                            <rect x="6" y="4" width="4" height="16" />
+                            <rect x="14" y="4" width="4" height="16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <input type="range" id="yearSlider" min="2017" max="2023" value="0" step="1">
+                <div class="slider-labels">
+                    <span>2017</span>
+                    <span>2023</span>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-value" id="totalPoints">0</span>
+                    <span class="stat-label">Titik Api Aktif</span>
+                </div>
+            </div>
+
+            <button id="btnAllYears" class="btn-outline">Tampilkan Semua Tahun</button>
+
+            <!-- Mode Simulasi Kebakaran -->
+            <div class="simulation-mode-container"
+                style="margin-top: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                <label class="toggle-btn" title="Aktifkan Mode Simulasi Lokal"
+                    style="background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px;">
+                    <input type="checkbox" id="simulationToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label" style="color: #22c55e; font-weight: bold;"><i
+                            class="fa-solid fa-wand-magic-sparkles"></i> Mode Simulasi Lokal</span>
+                </label>
+                <div id="simulationGuide"
+                    style="display:none; font-size: 12px; color: #fbbf24; margin-top: 10px; font-weight: 600; line-height: 1.4; margin-bottom: 15px;">
+                    <i class="fa-solid fa-hand-pointer"></i> Mode aktif! Silakan <u>klik pada area kosong di peta</u>
+                    untuk menyimulasikan kejadian kebakaran baru.
+                    <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+                        <label for="simPointsCount" style="color: #cbd5e1;">Jumlah Titik:</label>
+                        <input type="range" id="simPointsCount" min="10" max="500" value="100" style="flex: 1;">
+                        <span id="simPointsDisplay"
+                            style="color: #f8fafc; min-width: 30px; text-align: right; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">100</span>
+                    </div>
+                    <div style="margin-top: 8px; display: flex; align-items: center; gap: 10px;">
+                        <label for="simRadiusRange" style="color: #cbd5e1;">Radius Area:</label>
+                        <input type="range" id="simRadiusRange" min="5" max="50" value="10" style="flex: 1;">
+                        <span id="simRadiusDisplay"
+                            style="color: #f8fafc; min-width: 40px; text-align: right; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">10 km</span>
+                    </div>
+                </div>
+
+                <label class="toggle-btn" title="Filter hanya kebakaran di area Hutan dan Semak Belukar" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px;">
+                    <input type="checkbox" id="filterHutanToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label" style="color: #10b981; font-weight: bold;"><i class="fa-solid fa-tree"></i> Filter Hutan Murni</span>
+                </label>
+                <div id="filterLoading" style="display:none; font-size: 11px; color: #94a3b8; margin-top: 5px; font-style: italic;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Menyaring data...
+                </div>
+
+                <div class="wind-control" style="margin-top: 15px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size: 13px; font-weight: 600; color: #38bdf8; margin-bottom: 8px;"><i class="fa-solid fa-wind"></i> Kontrol Angin & Cuaca</div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <label for="windDirectionRange" style="color: #cbd5e1; font-size: 11px; width: 60px;">Arah:</label>
+                        <input type="range" id="windDirectionRange" min="0" max="360" value="0" style="flex: 1;">
+                        <span id="windDirectionDisplay" style="color: #f8fafc; font-size: 11px; min-width: 40px; text-align: right; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">Utara</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="windSpeedRange" style="color: #cbd5e1; font-size: 11px; width: 60px;">Kecepatan:</label>
+                        <input type="range" id="windSpeedRange" min="0" max="80" value="0" style="flex: 1;">
+                        <span id="windSpeedDisplay" style="color: #f8fafc; font-size: 11px; min-width: 40px; text-align: right; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">0 km/h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modul Analisis Cerdas -->
+            <div class="smart-modules-container">
+                <div class="list-title">Modul Analisis Cerdas</div>
+                <div class="module-toggles">
+                    <label class="toggle-btn" title="Pemetaan Zona Bahaya">
+                        <input type="checkbox" id="modul1Toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fa-solid fa-layer-group"></i> Modul 1: Hazard Zoning</span>
+                    </label>
+                    <label class="toggle-btn" title="Algoritma Jalur Evakuasi Cerdas">
+                        <input type="checkbox" id="modul2Toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fa-solid fa-route"></i> Modul 2: Jalur Evakuasi</span>
+                    </label>
+                    <label class="toggle-btn" title="Manajemen Spasial Posko Darurat">
+                        <input type="checkbox" id="modul3Toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fa-solid fa-tent"></i> Modul 3: Posko Darurat</span>
+                    </label>
+                    <label class="toggle-btn" title="Taktik Sekat Bakar & Mitigasi">
+                        <input type="checkbox" id="modul4Toggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fa-solid fa-fire-extinguisher"></i> Modul 4: Sekat
+                            Bakar</span>
+                    </label>
+                </div>
+                <!-- Tombol Kesimpulan AI -->
+                <button id="btn-generate-report" class="action-btn" style="margin-top: 15px; width: 100%; padding: 12px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);">
+                    <i class="fa-solid fa-robot"></i> Kesimpulan AI (Sistem Pakar)
+                </button>
+            </div>
+
+
+
+            <!-- Daftar Hotspot Aktif -->
+            <div class="hotspot-list-container">
+                <div class="list-title">Daftar Titik Api</div>
+                <div id="hotspotList" class="hotspot-list">
+                    <!-- Diisi via JS -->
+                </div>
             </div>
         </div>
-        
-        <div class="stats">
-            <div class="stat-box">
-                <span class="stat-value" id="totalPoints">0</span>
-                <span class="stat-label">Titik Api Aktif</span>
-            </div>
-        </div>
 
-        <button id="btnAllYears" class="btn-outline">Tampilkan Semua Tahun</button>
-
-        <!-- Modul Analisis Cerdas -->
-        <div class="smart-modules-container">
-            <div class="list-title">Modul Analisis Cerdas</div>
-            <div class="module-toggles">
-                <label class="toggle-btn" title="Pemetaan Zona Bahaya">
-                    <input type="checkbox" id="modul1Toggle">
-                    <span class="toggle-slider"></span>
-                    <span class="toggle-label"><i class="fa-solid fa-layer-group"></i> Modul 1: Hazard Zoning</span>
-                </label>
-                <label class="toggle-btn" title="Algoritma Jalur Evakuasi Cerdas">
-                    <input type="checkbox" id="modul2Toggle">
-                    <span class="toggle-slider"></span>
-                    <span class="toggle-label"><i class="fa-solid fa-route"></i> Modul 2: Jalur Evakuasi</span>
-                </label>
-                <label class="toggle-btn" title="Manajemen Spasial Posko Darurat">
-                    <input type="checkbox" id="modul3Toggle">
-                    <span class="toggle-slider"></span>
-                    <span class="toggle-label"><i class="fa-solid fa-tent"></i> Modul 3: Posko Darurat</span>
-                </label>
-                <label class="toggle-btn" title="Taktik Sekat Bakar & Mitigasi">
-                    <input type="checkbox" id="modul4Toggle">
-                    <span class="toggle-slider"></span>
-                    <span class="toggle-label"><i class="fa-solid fa-fire-extinguisher"></i> Modul 4: Sekat Bakar</span>
-                </label>
-            </div>
-        </div>
-
-
-
-        <!-- Daftar Hotspot Aktif -->
-        <div class="hotspot-list-container">
-            <div class="list-title">Daftar Titik Api</div>
-            <div id="hotspotList" class="hotspot-list">
-                <!-- Diisi via JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Map Container -->
+        <!-- Map Container -->
         <div id="map"></div>
-        
+
         <!-- Scroll Indicator -->
         <a href="#data-statistik" class="scroll-indicator">
             <i class="fa-solid fa-chevron-down"></i>
@@ -136,7 +219,7 @@
                 <h2>Statistik & Analisis Karhutla</h2>
                 <p>Rekapitulasi Luas Kebakaran Hutan dan Lahan di Provinsi Lampung.</p>
             </div>
-            
+
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
@@ -168,7 +251,8 @@
             <div class="data-table-container">
                 <div class="table-header-info">
                     <h3>Rekapitulasi Luas Kebakaran per Kabupaten (Hektar)</h3>
-                    <p>Data luasan area terdampak karhutla dari tahun 2018 hingga 2026 berdasarkan pencitraan satelit dan laporan lapangan.</p>
+                    <p>Data luasan area terdampak karhutla dari tahun 2018 hingga 2026 berdasarkan pencitraan satelit
+                        dan laporan lapangan.</p>
                 </div>
                 <div class="table-responsive">
                     <table class="styled-table">
@@ -186,16 +270,116 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Lampung Selatan</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34.59</td><td>0</td><td>45.19</td></tr>
-                            <tr><td>Lampung Tengah</td><td>2,412.00</td><td>1,602.00</td><td>268.00</td><td>95.00</td><td>80.00</td><td>594.97</td><td>1,249.22</td><td>249.13</td></tr>
-                            <tr><td>Lampung Timur</td><td>3,620.00</td><td>4,669.00</td><td>756.00</td><td>3,541.00</td><td>7,564.00</td><td>4,014.52</td><td>8,019.67</td><td>2,582.15</td></tr>
-                            <tr><td>Lampung Utara</td><td>23.00</td><td>255.00</td><td>0</td><td>366.00</td><td>57.00</td><td>23.46</td><td>124.01</td><td>181.11</td></tr>
-                            <tr><td>Mesuji</td><td>4,565.00</td><td>15,266.00</td><td>0</td><td>516.00</td><td>0</td><td>1,225.37</td><td>1,581.87</td><td>353.83</td></tr>
-                            <tr><td>Pesisir Barat</td><td>0</td><td>0</td><td>1.00</td><td>17.00</td><td>12.00</td><td>0</td><td>0</td><td>24.16</td></tr>
-                            <tr><td>Tanggamus</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2.00</td><td>0</td><td>0</td><td>0</td></tr>
-                            <tr><td>Tulang Bawang</td><td>4,454.00</td><td>11,210.00</td><td>8.00</td><td>555.00</td><td>163.00</td><td>370.61</td><td>1,748.56</td><td>37.48</td></tr>
-                            <tr><td>Tulang Bawang Barat</td><td>10.00</td><td>1,323.00</td><td>0</td><td>62.00</td><td>0</td><td>4.55</td><td>82.04</td><td>76.76</td></tr>
-                            <tr><td>Way Kanan</td><td>73.00</td><td>1,221.00</td><td>325.00</td><td>260.00</td><td>112.00</td><td>238.59</td><td>436.64</td><td>246.22</td></tr>
+                            <tr>
+                                <td>Lampung Selatan</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>34.59</td>
+                                <td>0</td>
+                                <td>45.19</td>
+                            </tr>
+                            <tr>
+                                <td>Lampung Tengah</td>
+                                <td>2,412.00</td>
+                                <td>1,602.00</td>
+                                <td>268.00</td>
+                                <td>95.00</td>
+                                <td>80.00</td>
+                                <td>594.97</td>
+                                <td>1,249.22</td>
+                                <td>249.13</td>
+                            </tr>
+                            <tr>
+                                <td>Lampung Timur</td>
+                                <td>3,620.00</td>
+                                <td>4,669.00</td>
+                                <td>756.00</td>
+                                <td>3,541.00</td>
+                                <td>7,564.00</td>
+                                <td>4,014.52</td>
+                                <td>8,019.67</td>
+                                <td>2,582.15</td>
+                            </tr>
+                            <tr>
+                                <td>Lampung Utara</td>
+                                <td>23.00</td>
+                                <td>255.00</td>
+                                <td>0</td>
+                                <td>366.00</td>
+                                <td>57.00</td>
+                                <td>23.46</td>
+                                <td>124.01</td>
+                                <td>181.11</td>
+                            </tr>
+                            <tr>
+                                <td>Mesuji</td>
+                                <td>4,565.00</td>
+                                <td>15,266.00</td>
+                                <td>0</td>
+                                <td>516.00</td>
+                                <td>0</td>
+                                <td>1,225.37</td>
+                                <td>1,581.87</td>
+                                <td>353.83</td>
+                            </tr>
+                            <tr>
+                                <td>Pesisir Barat</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>1.00</td>
+                                <td>17.00</td>
+                                <td>12.00</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>24.16</td>
+                            </tr>
+                            <tr>
+                                <td>Tanggamus</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>2.00</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td>Tulang Bawang</td>
+                                <td>4,454.00</td>
+                                <td>11,210.00</td>
+                                <td>8.00</td>
+                                <td>555.00</td>
+                                <td>163.00</td>
+                                <td>370.61</td>
+                                <td>1,748.56</td>
+                                <td>37.48</td>
+                            </tr>
+                            <tr>
+                                <td>Tulang Bawang Barat</td>
+                                <td>10.00</td>
+                                <td>1,323.00</td>
+                                <td>0</td>
+                                <td>62.00</td>
+                                <td>0</td>
+                                <td>4.55</td>
+                                <td>82.04</td>
+                                <td>76.76</td>
+                            </tr>
+                            <tr>
+                                <td>Way Kanan</td>
+                                <td>73.00</td>
+                                <td>1,221.00</td>
+                                <td>325.00</td>
+                                <td>260.00</td>
+                                <td>112.00</td>
+                                <td>238.59</td>
+                                <td>436.64</td>
+                                <td>246.22</td>
+                            </tr>
                         </tbody>
                         <tfoot>
                             <tr class="total-row">
@@ -216,10 +400,36 @@
 
             <div class="info-text">
                 <h3>Tentang Sistem Informasi Pemetaan Kebakaran (SIPKAR)</h3>
-                <p>Sistem ini dirancang untuk memantau, menganalisis, dan memetakan persebaran titik api (hotspot) di seluruh wilayah Provinsi Lampung secara spasial. Melalui integrasi modul GIS Cerdas (Turf.js), sistem ini tidak hanya menampilkan data historis secara animasi, namun juga mampu menghasilkan simulasi mitigasi bencana seperti: penentuan Hazard Zoning (Zona Bahaya), Rute Evakuasi Cerdas, Penempatan Posko Darurat, hingga rekomendasi pembuatan Sekat Bakar berbasis Algoritma Convex Hull.</p>
+                <p>Sistem ini dirancang untuk memantau, menganalisis, dan memetakan persebaran titik api (hotspot) di
+                    seluruh wilayah Provinsi Lampung secara spasial. Melalui integrasi modul GIS Cerdas (Turf.js),
+                    sistem ini tidak hanya menampilkan data historis secara animasi, namun juga mampu menghasilkan
+                    simulasi mitigasi bencana seperti: penentuan Hazard Zoning (Zona Bahaya), Rute Evakuasi Cerdas,
+                    Penempatan Posko Darurat, hingga rekomendasi pembuatan Sekat Bakar berbasis Algoritma Convex Hull.
+                </p>
             </div>
         </div>
     </section>
+
+    </section>
+
+    <!-- Modal Laporan AI -->
+    <div id="aiReportModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center; backdrop-filter:blur(5px);">
+        <div class="modal-content" style="background:#1e293b; width:90%; max-width:600px; border-radius:12px; border:1px solid #334155; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); overflow:hidden; display:flex; flex-direction:column;">
+            <div class="modal-header" style="padding:15px 20px; background:#0f172a; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; color:#e2e8f0; font-size:16px; display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-robot" style="color:#a855f7;"></i> Sistem Pakar SIPKAR (Kesimpulan AI)
+                </h3>
+                <button id="closeReportModal" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">&times;</button>
+            </div>
+            <div id="aiReportBody" class="modal-body" style="padding:20px; color:#cbd5e1; font-size:14px; line-height:1.6; max-height:70vh; overflow-y:auto; font-family:'Inter', sans-serif;">
+                <!-- Diisi via JS -->
+                <div style="text-align:center; padding:30px;"><i class="fa-solid fa-circle-notch fa-spin fa-2x" style="color:#6366f1;"></i><p style="margin-top:15px;">AI sedang menganalisis data spasial...</p></div>
+            </div>
+            <div class="modal-footer" style="padding:15px 20px; background:#0f172a; border-top:1px solid #334155; display:flex; justify-content:flex-end;">
+                <button onclick="window.print()" style="padding:8px 16px; background:#3b82f6; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:600;"><i class="fa-solid fa-print"></i> Cetak Laporan</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -235,4 +445,5 @@
     <!-- Custom Script -->
     <script src="script.js"></script>
 </body>
+
 </html>
